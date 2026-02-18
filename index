@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>London Stock Exchange by Gold Shares - Инвестиции в золото</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(255, 215, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffd700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: #b8860b;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+        }
+
+        .btn-outline:hover {
+            background: #ffd700;
+            color: #0a0a0a;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+            color: #0a0a0a;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2d2d2d 100%);
+            color: #ffd700;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffd700' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: #ffd700;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            color: #f5f5f5;
+        }
+
+        /* Live Activity Ticker */
+        .activity-ticker {
+            background: #0a0a0a;
+            color: #ffd700;
+            padding: 20px 0;
+            overflow: hidden;
+            position: relative;
+            border-top: 1px solid #ffd700;
+            border-bottom: 1px solid #ffd700;
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: scroll 25s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 40px;
+            font-size: 14px;
+            color: #ffd700;
+        }
+
+        .ticker-profit {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 60px 0;
+            background: #0f0f0f;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #b8860b;
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #ffd700;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #b8860b;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Users Table Section */
+        .users-section {
+            padding: 80px 0;
+            background: #0a0a0a;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: #1a1a1a;
+            border-radius: 16px;
+            border: 1px solid #ffd700;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .users-table th {
+            background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+            color: #0a0a0a;
+            padding: 20px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .users-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #2d2d2d;
+            color: #f5f5f5;
+            font-size: 14px;
+        }
+
+        .users-table tr:hover {
+            background: #2d2d2d;
+        }
+
+        .users-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-success {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        .profit-gold {
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        /* Registration Section */
+        .registration-section {
+            padding: 80px 0;
+            background: #0f0f0f;
+            border-top: 1px solid #ffd700;
+        }
+
+        .registration-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border: 1px solid #ffd700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #2d2d2d;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #0a0a0a;
+            color: #f5f5f5;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+            color: #0a0a0a;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Support Widget */
+        .support-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .support-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+            color: #0a0a0a;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .support-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .support-chat {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 300px;
+            background: #1a1a1a;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            padding: 20px;
+            display: none;
+            border: 1px solid #ffd700;
+        }
+
+        .support-chat.active {
+            display: block;
+        }
+
+        .chat-header {
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2d2d2d;
+        }
+
+        .chat-message {
+            background: #0a0a0a;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #f5f5f5;
+            border-left: 3px solid #ffd700;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0a0a;
+            color: #ffd700;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #ffd700;
+        }
+
+        .footer-text {
+            opacity: 0.8;
+            font-size: 14px;
+            color: #b8860b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .users-table { font-size: 12px; }
+            .users-table th, .users-table td { padding: 12px; }
+            .header-content { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">London Stock Exchange by Gold Shares</div>
+                    <div class="logo-subtitle">Надежные инвестиции в золото с 2015 года</div>
+                </div>
+                <div class="nav-buttons">
+                    <a href="#login" class="btn btn-outline">Войти</a>
+                    <a href="#register" class="btn btn-primary">Начать инвестировать</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Инвестируйте в золото — вечную ценность</h1>
+                <p>Присоединяйтесь к тысячам инвесторов, которые уже зарабатывают на росте цен на золото. Средняя доходность 85-92% успешных сделок.</p>
+                <a href="#register" class="btn btn-primary" style="font-size: 18px; padding: 16px 40px;">Открыть золотой счет</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Activity Ticker -->
+    <div class="activity-ticker">
+        <div class="ticker-content" id="ticker">
+            <!-- Generated by JS -->
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title">Статистика платформы</h2>
+            <p class="section-subtitle">Реальные данные инвесторов в золото</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">45,892</div>
+                    <div class="stat-label">Активных инвесторов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">€127.5M</div>
+                    <div class="stat-label">Общий депозит в золото</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">38,420</div>
+                    <div class="stat-label">Успешных сделок</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">87.4%</div>
+                    <div class="stat-label">Средний успех сделок</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Users Table Section -->
+    <section class="users-section">
+        <div class="container">
+            <h2 class="section-title">Успешные инвесторы</h2>
+            <p class="section-subtitle">Последние операции наших клиентов</p>
+            
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Инвестор</th>
+                            <th>Сумма инвестиции</th>
+                            <th>Дата входа</th>
+                            <th>Текущая прибыль</th>
+                            <th>Успех сделки</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td>Александр К.</td>
+                            <td>€15,000</td>
+                            <td>15.02.2024</td>
+                            <td class="profit-gold">+€12,450</td>
+                            <td>83%</td>
+                            <td class="status-success">Активна</td>
+                        </tr>
+                        <tr>
+                            <td>Мария С.</td>
+                            <td>€8,500</td>
+                            <td>22.01.2024</td>
+                            <td class="profit-gold">+€7,820</td>
+                            <td>92%</td>
+                            <td class="status-success">Закрыта с прибылью</td>
+                        </tr>
+                        <tr>
+                            <td>Дмитрий В.</td>
+                            <td>€25,000</td>
+                            <td>10.12.2023</td>
+                            <td class="profit-gold">+€21,500</td>
+                            <td>86%</td>
+                            <td class="status-success">Активна</td>
+                        </tr>
+                        <tr>
+                            <td>Елена М.</td>
+                            <td>€5,000</td>
+                            <td>05.02.2024</td>
+                            <td class="profit-gold">+€4,200</td>
+                            <td>84%</td>
+                            <td class="status-success">Активна</td>
+                        </tr>
+                        <tr>
+                            <td>Сергей П.</td>
+                            <td>€12,000</td>
+                            <td>18.11.2023</td>
+                            <td class="profit-gold">+€11,040</td>
+                            <td>92%</td>
+                            <td class="status-success">Закрыта с прибылью</td>
+                        </tr>
+                        <tr>
+                            <td>Анна К.</td>
+                            <td>€18,000</td>
+                            <td>30.01.2024</td>
+                            <td class="profit-gold">+€15,300</td>
+                            <td>85%</td>
+                            <td class="status-success">Активна</td>
+                        </tr>
+                        <tr>
+                            <td>Михаил Р.</td>
+                            <td>€35,000</td>
+                            <td>08.10.2023</td>
+                            <td class="profit-gold">+€31,500</td>
+                            <td>90%</td>
+                            <td class="status-success">Закрыта с прибылью</td>
+                        </tr>
+                        <tr>
+                            <td>Ольга Т.</td>
+                            <td>€6,500</td>
+                            <td>12.02.2024</td>
+                            <td class="profit-gold">+€5,590</td>
+                            <td>86%</td>
+                            <td class="status-success">Активна</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration-section" id="register">
+        <div class="container">
+            <h2 class="section-title">Начните инвестировать в золото</h2>
+            <p class="section-subtitle">Создайте аккаунт за 2 минуты и получите доступ к золотым активам</p>
+            
+            <div class="registration-container">
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="firstName">Имя</label>
+                        <input type="text" id="firstName" name="firstName" required placeholder="Введите ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Фамилия</label>
+                        <input type="text" id="lastName" name="lastName" required placeholder="Введите вашу фамилию">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Электронная почта</label>
+                        <input type="email" id="email" name="email" required placeholder="example@mail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Номер телефона</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 999-99-99">
+                    </div>
+                    <button type="submit" class="submit-btn">Создать золотой счет</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2024 London Stock Exchange by Gold Shares. Все права защищены. Инвестиции связаны с рисками.</p>
+        </div>
+    </footer>
+
+    <!-- Support Widget -->
+    <div class="support-widget">
+        <div class="support-chat" id="supportChat">
+            <div class="chat-header">Техническая поддержка 24/7</div>
+            <div class="chat-message">Здравствуйте! Готовы помочь с инвестициями в золото.</div>
+            <div class="chat-message">Среднее время ответа: 2 минуты.</div>
+        </div>
+        <button class="support-button" onclick="toggleSupport()">💬</button>
+    </div>
+
+    <script>
+        // Live ticker data for gold investments
+        const names = ['Александр', 'Мария', 'Дмитрий', 'Елена', 'Сергей', 'Анна', 'Михаил', 'Ольга', 'Владимир', 'Татьяна', 'Игорь', 'Наталья'];
+        const amounts = ['€5,000', '€12,000', '€8,500', '€15,000', '€25,000', '€3,000', '€18,000', '€7,500'];
+        const profits = ['+€4,250', '+€10,800', '+€7,225', '+€12,750', '+€21,750', '+€2,550', '+€15,660', '+€6,525'];
+
+        function generateTicker() {
+            const ticker = document.getElementById('ticker');
+            let content = '';
+            
+            for (let i = 0; i < 20; i++) {
+                const name = names[Math.floor(Math.random() * names.length)];
+                const amount = amounts[Math.floor(Math.random() * amounts.length)];
+                const profit = profits[Math.floor(Math.random() * profits.length)];
+                
+                const text = `${name} инвестировал ${amount} в золото • Прибыль: <span class="ticker-profit">${profit}</span> •`;
+                content += `<div class="ticker-item">${text}</div>`;
+            }
+            
+            ticker.innerHTML = content + content;
+        }
+
+        generateTicker();
+
+        // Support toggle
+        function toggleSupport() {
+            const chat = document.getElementById('supportChat');
+            chat.classList.toggle('active');
+        }
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Добро пожаловать в London Stock Exchange by Gold Shares! Ваш золотой счет создан.');
+        });
+
+        // Phone mask
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.startsWith('7')) value = value.substring(1);
+            if (value.length > 0) {
+                let formatted = '+7';
+                if (value.length > 0) formatted += ' (' + value.substring(0, 3);
+                if (value.length >= 3) formatted += ') ' + value.substring(3, 6);
+                if (value.length >= 6) formatted += '-' + value.substring(6, 8);
+                if (value.length >= 8) formatted += '-' + value.substring(8, 10);
+                e.target.value = formatted;
+            }
+        });
+    </script>
+</body>
+</html>
